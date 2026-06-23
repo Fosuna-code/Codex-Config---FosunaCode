@@ -1,0 +1,4 @@
+interface:
+  display_name: "Opencode Delegator"
+  short_description: "Fire-and-forget Opencode handoffs"
+  default_prompt: "Use $opencode-delegator to hand this implementation task to Opencode, read the compact summary, review the diff, and finish any needed corrections."

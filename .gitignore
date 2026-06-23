@@ -1,0 +1,30 @@
+# Local scratch and handoff output
+.tmp/
+tmp/
+.opencode-handoffs/
+
+# Secrets and machine-local identity
+.env
+*.env
+!*.env.example
+auth.json
+installation_id
+
+# Codex runtime state
+history.jsonl
+sessions/
+shell_snapshots/
+log/
+memories/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+sqlite/
+
+# Generated caches and installed plugin caches
+cache/
+models_cache.json
+plugins/cache/
+
+# Local Codex-managed/system-installed skills
+skills/.system/

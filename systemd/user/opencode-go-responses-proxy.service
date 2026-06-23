@@ -1,0 +1,17 @@
+[Unit]
+Description=OpenCode Go Responses API proxy for Codex
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/home/fosuna/.nvm/versions/node/v22.21.0/bin/node /home/fosuna/.codex/bin/opencode-go-responses-proxy.mjs
+Restart=always
+RestartSec=3
+Environment=OPENCODE_GO_RESPONSES_PROXY_HOST=127.0.0.1
+Environment=OPENCODE_GO_RESPONSES_PROXY_PORT=17654
+EnvironmentFile=-/home/fosuna/.codex/systemd/user/opencode-go-responses-proxy.env
+SyslogIdentifier=opencode-go-responses-proxy
+
+[Install]
+WantedBy=default.target

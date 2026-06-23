@@ -1,0 +1,104 @@
+model = "gpt-5.5"
+model_reasoning_effort = "medium"
+
+[model_providers.opencode-go]
+name = "OpenCode Go"
+base_url = "http://127.0.0.1:17654/v1"
+wire_api = "responses"
+env_key = "OPENCODE_GO_API_KEY"
+env_key_instructions = "Set OPENCODE_GO_API_KEY for Codex requests, and place the same key in /home/fosuna/.codex/systemd/user/opencode-go-responses-proxy.env with chmod 600 so the user service has durable auth."
+
+[agents]
+max_threads = 6
+max_depth = 1
+
+[mcp_servers.code-review-graph]
+command = "uvx"
+args = ["code-review-graph", "serve"]
+
+[mcp_servers.code-review-graph.tools.build_or_update_graph_tool]
+approval_mode = "approve"
+
+[mcp_servers.code-review-graph.tools.detect_changes_tool]
+approval_mode = "approve"
+
+[mcp_servers.code-review-graph.tools.get_affected_flows_tool]
+approval_mode = "approve"
+
+[mcp_servers.code-review-graph.tools.get_architecture_overview_tool]
+approval_mode = "approve"
+
+[mcp_servers.code-review-graph.tools.get_community_tool]
+approval_mode = "approve"
+
+[mcp_servers.code-review-graph.tools.get_flow_tool]
+approval_mode = "approve"
+
+[mcp_servers.code-review-graph.tools.get_minimal_context_tool]
+approval_mode = "approve"
+
+[mcp_servers.code-review-graph.tools.get_review_context_tool]
+approval_mode = "approve"
+
+[mcp_servers.code-review-graph.tools.list_communities_tool]
+approval_mode = "approve"
+
+[mcp_servers.code-review-graph.tools.list_flows_tool]
+approval_mode = "approve"
+
+[mcp_servers.code-review-graph.tools.query_graph_tool]
+approval_mode = "approve"
+
+[mcp_servers.code-review-graph.tools.semantic_search_nodes_tool]
+approval_mode = "approve"
+
+[mcp_servers.code-review-graph.tools.list_graph_stats_tool]
+approval_mode = "approve"
+
+[mcp_servers.pencil]
+command = "/home/fosuna/.antigravity-server/extensions/highagency.pencildev-0.6.49/out/mcp-server-linux-x64"
+args = ["--app", "antigravity"]
+
+[mcp_servers.github]
+url = "https://api.githubcopilot.com/mcp/"
+bearer_token_env_var = "GITHUB_PAT_TOKEN"
+
+[projects."/home/fosuna/Documents/SED"]
+trust_level = "trusted"
+
+[projects."/home/fosuna/Documents/Tau/Backend/Tau"]
+trust_level = "trusted"
+
+[projects."/home/fosuna/Documents/Frontend_eligod"]
+trust_level = "trusted"
+
+[projects."/home/fosuna/Documents/Tau/tau-video-converter"]
+trust_level = "trusted"
+
+[projects."/home/fosuna/Documents/Tau"]
+trust_level = "trusted"
+
+[projects."/home/fosuna/Documents/open_delegator"]
+trust_level = "trusted"
+
+[projects."/home/fosuna/.codex"]
+trust_level = "trusted"
+
+[tui]
+status_line = ["model-with-reasoning", "current-dir"]
+status_line_use_colors = true
+
+[tui.model_availability_nux]
+"gpt-5.5" = 4
+
+[plugins."google-drive@openai-curated"]
+enabled = true
+
+[notice]
+fast_default_opt_out = true
+
+[marketplaces.context-mode]
+last_updated = "2026-06-23T01:07:41Z"
+last_revision = "412b8318e4d0a864d6b60cde3e03aa7a7aa3c88d"
+source_type = "git"
+source = "https://github.com/mksglu/context-mode.git"
