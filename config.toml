@@ -96,6 +96,7 @@ enabled = true
 
 [notice]
 fast_default_opt_out = true
+hide_rate_limit_model_nudge = true
 
 [marketplaces.context-mode]
 last_updated = "2026-06-23T01:07:41Z"
